@@ -1,0 +1,36 @@
+{
+  "mcpServers": {
+    "edgartools": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "edgartools[ai]",
+        "edgartools-mcp"
+      ],
+      "env": {
+        "EDGAR_IDENTITY": "Your Name your.email@example.com"
+      }
+    },
+    "tavily-mcp": {
+      "command": "npx",
+      "args": ["-y", "tavily-mcp@latest"],
+      "env": {
+        "TAVILY_API_KEY": "your api key",
+        "DEFAULT_PARAMETERS": "{\"include_images\": true, \"max_results\": 15, \"search_depth\": \"advanced\"}"
+      }
+    },
+    "crawl4ai-mcp": {
+      "command": "docker",
+      "args": [
+        "run", "--rm", "-i",
+        "--platform", "linux/amd64",
+        "--volume", "/tmp/crawl4ai-crawls:/app/crawls",
+        "crawl4ai-mcp-server:latest"
+      ],
+      "env": {
+        "CRAWL4AI_MCP_LOG": "INFO"
+      }
+    }
+  },
+  "$version": 3
+}
